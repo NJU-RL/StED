@@ -36,12 +36,12 @@ Success rates across self-improvement rounds, with direct policy execution and o
 ## 🎬 Real-World Demo
 
 <p align="center">
-  <a href="media/StED_video.mp4"><img src="media/StED_preview.gif" alt="StED and base Pi0.5 on a real robot" width="420"></a>
+  <a href="media/StED_video.mp4"><img src="media/StED_demo.gif" alt="StED and base Pi0.5 on a real robot" width="420"></a>
 </p>
 
 <p align="center">
-  StED and base Pi0.5 on a real robot.<br>
-  <a href="media/StED_video.mp4">▶ Watch the full video (33 seconds)</a>
+  Full 33-second comparison of StED and base Pi0.5 on a real robot.<br>
+  <a href="media/StED_video.mp4">▶ Original video (MP4, with audio)</a>
 </p>
 
 ---
