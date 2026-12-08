@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vla-eval-bridge"
+description = "Minimal websocket bridge utilities for StED RoboTwin pipeline."
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "msgpack>=1.0.0",
+    "numpy",
+    "websockets>=15.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["deployment*"]

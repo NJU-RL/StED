@@ -1,0 +1,35 @@
+# ==============================================================================
+# Structured Experience Distillation (StED) - Requirements
+# ==============================================================================
+
+# Core Deep Learning & Tensor Operations
+torch>=2.2.0
+numpy>=1.24.0
+safetensors>=0.4.0
+
+# VLM Evaluator & Policy Backbones
+transformers>=5.5.4
+peft>=0.14.0
+accelerate>=0.28.0
+qwen-vl-utils>=0.0.8
+sentencepiece>=0.1.99
+tiktoken>=0.6.0
+
+# Asynchronous Networking & Serialization
+websockets>=15.0
+msgpack>=1.0.0
+requests>=2.28.0
+pyyaml>=6.0
+typing-extensions>=4.8.0
+tqdm>=4.65.0
+
+# Multimodal & Dataset Utilities
+pillow>=10.0.0
+pyarrow>=14.0.0
+pandas>=2.0.0
+av>=11.0.0
+imageio>=2.30.0
+imageio-ffmpeg>=0.4.8
+
+# Install local package in editable mode
+-e .

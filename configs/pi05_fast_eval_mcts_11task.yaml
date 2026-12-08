@@ -1,0 +1,117 @@
+seed: 0
+
+env:
+  name: robotwin
+  robotwin_root: ${ROBOTWIN_ROOT:-RoboTwin}
+  task_name: handover_mic
+  task_config: demo_clean
+  instruction_type: seen
+  seed: 0
+  episode_index: 0
+  action_type: qpos
+  state_mode: direct
+  fast_eval_cache_root: ${STED_ROBOTWIN_FAST_EVAL_CACHE_ROOT:-pi05_lerobot/cache/eval_reset_metadata}
+  args_overrides:
+    eval_video_log: false
+    collect_data: false
+    save_freq: null
+
+proposal:
+  type: websocket
+  host: ${STED_ROBOTWIN_POLICY_HOST:-127.0.0.1}
+  port: ${STED_ROBOTWIN_PROPOSAL_PORT:-6144}
+  bridge_path: ${VLA_EVAL_BRIDGE_ROOT:-./vla_eval_bridge}
+  batch_size: 16
+  deduplicate_candidates: false
+  request_kwargs:
+    sampling_mode: sequential
+    sampling_seed_from_observation: true
+
+candidate:
+  num_candidates: 16
+  num_vla_samples: 16
+  perturbations_per_sample: 0
+  temperature: 1.0
+  deduplicate_candidates: false
+
+mcts:
+  num_simulations: 64
+  max_depth: 8
+  gamma: 0.99
+  cpuct: 1.5
+  expansion_candidates: 16
+  progress_interval: 8
+  root_min_visits_per_candidate: 1
+  stop_on_first_success: false
+
+deployment:
+  backend: lerobot_pi05
+  checkpoint: ${STED_ROBOTWIN_PI05_CHECKPOINT:-pi05_lerobot/checkpoints/pi05_robotwin_baseline}
+  action_steps: 50
+  num_inference_steps: 10
+  float32_matmul_precision: highest
+  allow_tf32: false
+
+collect:
+  episodes: 20
+  episode_start: 0
+  seed_offset: ${ROBOTWIN_SEARCH_SEED}
+  task_seed_stride: 0
+  skip_unstable_seeds: true
+  unstable_seed_retries: 0
+  unstable_seed_retry_stride: 10000
+  round_id: robotwin_search_preview
+  output_dir: runs/robotwin/search_preview
+  save_candidate_filter: all
+  search_workers: 1
+  dense_success: true
+  dense_required: true
+  dense_fps: 30
+  save_audits: true
+
+suite:
+  tasks:
+    - name: handover_mic
+      overrides:
+        env:
+          task_name: handover_mic
+    - name: lift_pot
+      overrides:
+        env:
+          task_name: lift_pot
+    - name: move_pillbottle_pad
+      overrides:
+        env:
+          task_name: move_pillbottle_pad
+    - name: place_dual_shoes
+      overrides:
+        env:
+          task_name: place_dual_shoes
+    - name: place_fan
+      overrides:
+        env:
+          task_name: place_fan
+    - name: stamp_seal
+      overrides:
+        env:
+          task_name: stamp_seal
+    - name: turn_switch
+      overrides:
+        env:
+          task_name: turn_switch
+    - name: place_bread_skillet
+      overrides:
+        env:
+          task_name: place_bread_skillet
+    - name: pick_diverse_bottles
+      overrides:
+        env:
+          task_name: pick_diverse_bottles
+    - name: place_a2b_left
+      overrides:
+        env:
+          task_name: place_a2b_left
+    - name: place_a2b_right
+      overrides:
+        env:
+          task_name: place_a2b_right

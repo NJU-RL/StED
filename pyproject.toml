@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sted-robotwin"
+version = "0.1.0"
+readme = "README.md"
+description = "Structured Experience Distillation for RoboTwin and native Pi0.5 policies."
+requires-python = ">=3.10"
+dependencies = [
+    "msgpack>=1.0.0",
+    "numpy>=1.24.0",
+    "peft>=0.14.0",
+    "pillow>=10.0.0",
+    "pyyaml>=6.0",
+    "requests>=2.28.0",
+    "safetensors>=0.4.0",
+    "torch>=2.2.0",
+    "tqdm>=4.65.0",
+    "transformers>=5.5.4",
+    "typing-extensions>=4.8.0",
+    "websockets>=15.0",
+]
+
+[project.optional-dependencies]
+data = ["pyarrow>=14.0.0", "pandas>=2.0.0", "av>=11.0.0", "imageio>=2.30.0", "imageio-ffmpeg>=0.4.8"]
+value = ["accelerate>=0.28.0", "qwen-vl-utils>=0.0.8", "sentencepiece>=0.1.99", "tiktoken>=0.6.0"]
+dev = ["pytest"]
+
+[project.scripts]
+sted-robotwin = "sted_robotwin.cli:main"
+
+[tool.setuptools]
+license-files = ["THIRD_PARTY_NOTICES.md", "third_party/*LICENSE*"]
+
+[tool.setuptools.packages.find]
+include = ["sted_robotwin*", "pi05_lerobot*", "scripts*", "vla_eval_bridge*"]

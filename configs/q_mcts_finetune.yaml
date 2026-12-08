@@ -1,0 +1,59 @@
+seed: 0
+train:
+  dataset_dir: data/q_mcts/train
+  val_dataset_dir: data/q_mcts/val
+  output_dir: checkpoints/sted_q/mcts_finetune
+  device: cuda
+  image_names: [head_camera, right_camera, left_camera]
+  image_size: 224
+  max_depth: 7
+  val_max_depth: 7
+  candidate_filter: visited
+  epochs: 3
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  val_batch_size: 4
+  val_max_batches: 128
+  num_workers: 2
+  val_num_workers: 2
+  lr: 0.0001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  log_every: 20
+  amp: true
+  amp_dtype: bfloat16
+  scheduler: cosine
+  warmup_steps: 200
+  min_lr: 0.000001
+  mid_epoch_checkpoints_per_epoch: 2
+  balance_candidate_costs: true
+  pin_memory: true
+  resume_epoch_from_checkpoint: false
+  resume_global_step_from_checkpoint: false
+  wandb:
+    enabled: false
+  model:
+    action_dim: 14
+    action_horizon: 50
+    hidden_size: 512
+    vl_token_dim: 512
+    num_soft_tokens: 64
+    fast_model_id: ${STED_ROBOTWIN_FAST_MODEL:-physical-intelligence/fast}
+    use_qwen: true
+    vlm_model_name: ${STED_ROBOTWIN_VLM_MODEL:-Qwen/Qwen3.5-0.8B}
+    qwen_torch_dtype: bfloat16
+    freeze_vlm: true
+    gradient_checkpointing: true
+    qwen_candidate_mode: soft_token_full
+    qwen_forward_chunk_size: 8
+    pack_valid_candidates: true
+    lora_r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  loss_weights:
+    value: 1.0
+    policy: 0.0
+    rank: 0.4
+    td: 0.0
+  rank_margin: 0.05
