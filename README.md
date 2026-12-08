@@ -25,6 +25,14 @@
 
 ---
 
+## 📊 Main Results
+
+![Success rates across self-improvement rounds on RoboTwin, EB-Habitat, and EB-Navigation](figures/main_results.png)
+
+Success rates across self-improvement rounds, with direct policy execution and optional Q-based action selection.
+
+---
+
 ## 🎬 Real-World Demo
 
 <p align="center">
