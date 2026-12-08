@@ -25,6 +25,19 @@
 
 ---
 
+## 🎬 Real-World Demo
+
+<p align="center">
+  <a href="media/StED_video.mp4"><img src="media/StED_preview.gif" alt="StED and base Pi0.5 on a real robot" width="420"></a>
+</p>
+
+<p align="center">
+  StED and base Pi0.5 on a real robot.<br>
+  <a href="media/StED_video.mp4">▶ Watch the full video (33 seconds)</a>
+</p>
+
+---
+
 ## 🚀 Usage
 
 ### Installation
