@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use StED, please cite the paper below."
+title: "Structured Experience Distillation for VLA Self-Improvement"
+type: software
+url: "https://github.com/NJU-RL/StED"
+authors:
+  - family-names: Yang
+    given-names: Yuchen
+  - family-names: Wu
+    given-names: Yue
+  - family-names: Zhang
+    given-names: Shilin
+  - family-names: Wu
+    given-names: Wenhao
+  - family-names: Xie
+    given-names: Xinyi
+  - family-names: Wang
+    given-names: Rui
+  - family-names: Wang
+    given-names: Pichao
+  - family-names: Wang
+    given-names: Junyan
+  - family-names: Sun
+    given-names: Zhenhong
+  - family-names: Wang
+    given-names: Zhi
+preferred-citation:
+  type: article
+  title: "Structured Experience Distillation for VLA Self-Improvement"
+  journal: "arXiv preprint arXiv:2612.12927"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.12927"
+  authors:
+    - family-names: Yang
+      given-names: Yuchen
+    - family-names: Wu
+      given-names: Yue
+    - family-names: Zhang
+      given-names: Shilin
+    - family-names: Wu
+      given-names: Wenhao
+    - family-names: Xie
+      given-names: Xinyi
+    - family-names: Wang
+      given-names: Rui
+    - family-names: Wang
+      given-names: Pichao
+    - family-names: Wang
+      given-names: Junyan
+    - family-names: Sun
+      given-names: Zhenhong
+    - family-names: Wang
+      given-names: Zhi

@@ -1,6 +1,8 @@
 <h1 align="center">Structured Experience Distillation for VLA Self-Improvement</h1>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.12927"><img src="https://img.shields.io/badge/arXiv-2612.12927-b31b1b.svg" alt="arXiv:2612.12927"></a>
+  <a href="https://arxiv.org/pdf/2612.12927"><img src="https://img.shields.io/badge/Paper-PDF-blue.svg" alt="Paper PDF"></a>
   <a href="https://github.com/NJU-RL/StED/stargazers"><img src="https://img.shields.io/github/stars/NJU-RL/StED" alt="GitHub stars"></a>
 </p>
 
@@ -18,7 +20,7 @@
 
 ![StED framework](figures/overview.png)
 
-**StED** improves vision-language-action policies by distilling structured experience from tree search. This repository provides the **RoboTwin implementation with native Pi0.5 policies**.
+**StED** improves vision-language-action policies by distilling structured experience from tree search. This repository provides the **RoboTwin implementation with native Pi0.5 policies** from our [paper](https://arxiv.org/abs/2612.12927).
 
 - **Across trajectories:** learn from diverse successful solutions discovered by search.
 - **Within a state:** use action values to weight successful sibling candidates during policy distillation.
@@ -101,3 +103,21 @@ Evaluation uses 30 scenes per task, one policy proposal per decision, and no Q r
 ## ✨ Acknowledgements
 
 StED builds on [RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin), [LeRobot](https://github.com/huggingface/lerobot), [Pi0.5](https://github.com/Physical-Intelligence/openpi), and [Qwen](https://github.com/QwenLM). We use WebSocket utilities adapted from [StarVLA](https://github.com/starVLA/starVLA); bundled third-party notices are listed [here](THIRD_PARTY_NOTICES.md).
+
+---
+
+## 📝 Citation
+
+If you find StED useful, please cite our paper:
+
+```bibtex
+@misc{yang2026sted,
+  title         = {Structured Experience Distillation for VLA Self-Improvement},
+  author        = {Yuchen Yang and Yue Wu and Shilin Zhang and Wenhao Wu and Xinyi Xie and Rui Wang and Pichao Wang and Junyan Wang and Zhenhong Sun and Zhi Wang},
+  year          = {2026},
+  eprint        = {2612.12927},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.12927}
+}
+```
